@@ -1,0 +1,139 @@
+index. html
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Google</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      height: 100vh;
+      background: white;
+      font-family: Arial, sans-serif;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Logo de Google falso (puedes cambiar el texto o poner imagen) */
+    .google-logo {
+      position: absolute;
+      top: 18%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 72px;
+      font-weight: bold;
+      color: #4285f4;
+      letter-spacing: -4px;
+      z-index: 5;
+    }
+    .google-logo span:nth-child(1) { color: #4285f4; }
+    .google-logo span:nth-child(2) { color: #ea4335; }
+    .google-logo span:nth-child(3) { color: #fbbc05; }
+    .google-logo span:nth-child(4) { color: #4285f4; }
+    .google-logo span:nth-child(5) { color: #34a853; }
+    .google-logo span:nth-child(6) { color: #ea4335; }
+
+    /* Barra de búsqueda falsa */
+    .search-bar {
+      position: absolute;
+      top: 38%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 90%;
+      max-width: 580px;
+      height: 44px;
+      border: 1px solid #dfe1e5;
+      border-radius: 24px;
+      box-shadow: 0 1px 6px rgba(32,33,36,.28);
+      background: white;
+      z-index: 5;
+    }
+
+    /* Foto que rebota */
+    #bouncing-photo {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    #bouncing-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="google-logo">
+    <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span>
+  </div>
+
+  <div class="search-bar"></div>
+
+  <!-- La foto que rebota -->
+  <div id="bouncing-photo">
+    <img src="https://files.catbox.moe/8j4k2q.jpg" alt="Foto rebotando">
+    <!-- 
+      ↑ Cambia esa URL por la tuya si quieres 
+      (sube la foto a imgur, catbox, postimages, etc. y pega el link directo)
+    -->
+  </div>
+
+  <script>
+    const photo = document.getElementById('bouncing-photo');
+    let x = 100;
+    let y = 100;
+    let vx = 3.2;   // velocidad horizontal
+    let vy = 2.8;   // velocidad vertical
+
+    function animate() {
+      const rect = photo.getBoundingClientRect();
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+
+      x += vx;
+      y += vy;
+
+      // Rebote en bordes
+      if (x <= 0 || x + rect.width >= w) {
+        vx = -vx;
+        x = Math.max(0, Math.min(x, w - rect.width));
+      }
+      if (y <= 0 || y + rect.height >= h) {
+        vy = -vy;
+        y = Math.max(0, Math.min(y, h - rect.height));
+      }
+
+      photo.style.left = x + 'px';
+      photo.style.top  = y + 'px';
+
+      requestAnimationFrame(animate);
+    }
+
+    // Posición inicial centrada un poco
+    x = (window.innerWidth - 140) / 2;
+    y = (window.innerHeight - 140) / 2;
+
+    animate();
+
+    // Para que se ajuste si cambias el tamaño de la ventana
+    window.addEventListener('resize', () => {
+      x = (window.innerWidth - 140) / 2;
+      y = (window.innerHeight - 140) / 2;
+    });
+  </script>
+
+</body>
+</html>
